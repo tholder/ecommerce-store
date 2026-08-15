@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by a `.dark` class on <html> rather than the OS media
+   query alone, so the header toggle can override the system preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Aurora — design tokens
+   A warm, editorial neutral palette with a single deep-teal accent. Everything
+   is defined as an oklch token so light and dark stay perceptually matched.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-canvas: oklch(0.985 0.004 85);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.972 0.005 85);
+  --color-line: oklch(0.905 0.006 85);
+  --color-line-strong: oklch(0.83 0.008 85);
+
+  --color-ink: oklch(0.21 0.012 60);
+  --color-ink-2: oklch(0.44 0.012 60);
+  --color-ink-3: oklch(0.6 0.01 60);
+
+  --color-accent: oklch(0.48 0.086 191);
+  --color-accent-hover: oklch(0.42 0.09 191);
+  --color-accent-soft: oklch(0.94 0.028 191);
+  --color-accent-ink: oklch(0.32 0.07 191);
+
+  --color-sale: oklch(0.53 0.19 26);
+  --color-sale-soft: oklch(0.95 0.03 26);
+  --color-success: oklch(0.55 0.13 152);
+  --color-success-soft: oklch(0.95 0.04 152);
+  --color-warn: oklch(0.66 0.14 72);
+  --color-warn-soft: oklch(0.96 0.05 82);
+
+  --radius-card: 0.875rem;
+
+  --shadow-soft: 0 1px 2px oklch(0.21 0.012 60 / 0.05), 0 8px 24px -12px oklch(0.21 0.012 60 / 0.14);
+  --shadow-lift: 0 2px 4px oklch(0.21 0.012 60 / 0.06), 0 18px 40px -16px oklch(0.21 0.012 60 / 0.22);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Dark theme: re-point the same tokens. Driven by a `.dark` class on <html>
+   which the theme script sets from localStorage or the OS preference. */
+.dark {
+  --color-canvas: oklch(0.185 0.008 265);
+  --color-surface: oklch(0.225 0.009 265);
+  --color-surface-2: oklch(0.265 0.01 265);
+  --color-line: oklch(0.32 0.011 265);
+  --color-line-strong: oklch(0.42 0.013 265);
+
+  --color-ink: oklch(0.96 0.004 265);
+  --color-ink-2: oklch(0.78 0.008 265);
+  --color-ink-3: oklch(0.62 0.01 265);
+
+  --color-accent: oklch(0.74 0.11 188);
+  --color-accent-hover: oklch(0.82 0.1 188);
+  --color-accent-soft: oklch(0.3 0.045 190);
+  --color-accent-ink: oklch(0.86 0.09 188);
+
+  --color-sale: oklch(0.7 0.16 27);
+  --color-sale-soft: oklch(0.32 0.07 27);
+  --color-success: oklch(0.74 0.14 155);
+  --color-success-soft: oklch(0.29 0.06 155);
+  --color-warn: oklch(0.79 0.13 78);
+  --color-warn-soft: oklch(0.32 0.06 78);
+
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -12px oklch(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 4px oklch(0 0 0 / 0.35), 0 18px 40px -16px oklch(0 0 0 / 0.6);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Numbers in tables and price rows shouldn't jitter as they change. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Firefox / WebKit scrollbars inside scroll panes. */
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  .scroll-slim::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border-radius: 999px;
+  }
+  .scroll-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 88rem;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Loading placeholder used by Suspense fallbacks. */
+  .skeleton {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-surface-2) 0%,
+      var(--color-line) 40%,
+      var(--color-surface-2) 80%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

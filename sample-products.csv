@@ -1,0 +1,12 @@
+SKU,Product Title,Body (HTML),Selling Price,RRP,Product Type,Sub Type,Vendor,Inventory Quantity,Image Src,Tags,Colours,Size,Published,Featured
+AUR-9001,Highland Wool Overshirt,"Heavyweight brushed wool, cut long enough to layer over a jumper.",£145.00,£185.00,apparel,Outerwear,Northgate,34,https://picsum.photos/seed/overshirt-a/900/1125|https://picsum.photos/seed/overshirt-b/900/1125,new-in|bestseller,Charcoal|Olive|Rust,S|M|L|XL,TRUE,yes
+AUR-9002,Dockside Leather Boot,"Goodyear welted, resolable, and genuinely waterproof.",£239.00,,footwear,Boots,Brackett,18,https://picsum.photos/seed/boot-dock/900/1125,staff-pick,Black|Clay,8|9|10|11|12,TRUE,no
+AUR-9003,Meridian Desk Lamp,"Solid brass arm with a linen shade. Dimmable to almost nothing.",89.95,110,home,Lighting,Copperline,52,https://picsum.photos/seed/lamp-meridian/900/1125,gift|sustainable,Bone|Ink,,active,false
+AUR-9004,Cassette Field Recorder,"32-bit float recording in something the size of a paperback.",449,,electronics,Audio,Kestrel Audio,7,https://picsum.photos/seed/recorder-cassette/900/1125,limited,Slate,,published,TRUE
+AUR-9005,Ridgeline 38L Pack,"Roll-top, welded seams, and a frame that actually carries weight.",£175.00,£210.00,outdoors,Packs,Treeline,26,https://picsum.photos/seed/pack-ridgeline/900/1125,bestseller,Forest|Sand,,TRUE,no
+AUR-9006,Sea Fennel Hand Balm,"Absorbs in seconds. Doesn't smell like a hotel bathroom.",18.00,,beauty,Bath,Salt Grove,140,,gift,,,active,false
+AUR-9007,Quire A5 Notebook Set,"Three notebooks, 120gsm paper, lies flat when open.",£24.00,£30.00,stationery,Notebooks,Quire,0,https://picsum.photos/seed/quire-set/900/1125,restocked,Ecru|Navy,,draft,no
+AUR-9008,Tanner Row Card Holder,"Four card slots in bridle leather that darkens with use.",£45.00,,accessories,Wallets,Tanner Row,88,https://picsum.photos/seed/cardholder-tr/900/1125,gift|bestseller,Black|Rust,,TRUE,yes
+AUR-9009,Broken Row Example,"This row is deliberately malformed to demonstrate validation.",not-a-price,,apparel,Shirts,Stille,12,,,,,TRUE,no
+AUR-9010,,"This row has no product name, so it will be skipped with an error.",29.99,,home,Storage,Kiln,4,,,,,TRUE,no
+AUR-9011,Grove Merino Beanie,"Fine-gauge merino, no itch, keeps its shape.",£32.00,£24.00,apparel,Knitwear,Halden,63,https://picsum.photos/seed/beanie-grove/900/1125,new-in,Navy|Bone|Forest,S|M|L,TRUE,no
