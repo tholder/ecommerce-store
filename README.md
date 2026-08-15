@@ -43,7 +43,7 @@ Then set these in **Project Settings → Environment Variables**:
 | --- | --- | --- | --- |
 | `ADMIN_PASSWORD` | Strongly recommended | `aurora-admin` | Password for `/admin`. Change this before sharing the URL. |
 | `ADMIN_SESSION_SECRET` | Strongly recommended | dev fallback | HMAC key signing the admin session cookie. Must be ≥16 characters. |
-| `NEXT_PUBLIC_SITE_URL` | Optional | Vercel preview URL | Absolute base for Open Graph tags, canonical links and `sitemap.xml`. |
+| `NEXT_PUBLIC_SITE_URL` | Optional | auto-detected | Absolute base for Open Graph tags, canonical links and `sitemap.xml`. Only needed for a custom domain. |
 
 Generate a secret with:
 
@@ -52,6 +52,15 @@ openssl rand -base64 32
 ```
 
 If `ADMIN_SESSION_SECRET` is unset the app still boots (so a fresh deploy is never broken) but logs a warning on the server and falls back to a well-known development key — fine for a demo, not for anything real.
+
+**You can skip `NEXT_PUBLIC_SITE_URL` entirely.** [lib/site.ts](lib/site.ts) resolves the base URL in this order, and never throws whatever it's given:
+
+1. `NEXT_PUBLIC_SITE_URL` — your custom domain
+2. `VERCEL_PROJECT_PRODUCTION_URL` — set automatically by Vercel
+3. `VERCEL_URL` — the per-deployment preview domain
+4. `http://localhost:3000`
+
+Bare hostnames are accepted (`my-shop.com` → `https://my-shop.com`), and blank, whitespace-only or malformed values fall through to the next option rather than failing the build.
 
 ## Run locally
 

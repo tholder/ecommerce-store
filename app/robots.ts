@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aurora-commerce.vercel.app";
+import { getSiteUrl } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
+  const BASE_URL = getSiteUrl();
+
   return {
     rules: {
       userAgent: "*",

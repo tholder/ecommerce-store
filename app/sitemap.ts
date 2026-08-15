@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 
 import { CATEGORIES } from "@/lib/data/catalog";
+import { getSiteUrl } from "@/lib/site";
 import { listProducts } from "@/lib/store";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aurora-commerce.vercel.app";
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const BASE_URL = getSiteUrl();
   const { items } = await listProducts({ perPage: 200, status: "active" });
 
   return [
